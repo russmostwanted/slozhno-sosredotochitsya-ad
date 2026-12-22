@@ -2,4 +2,332 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text-color, #e6ccf5);
+  font-family: var(--main-font, monospace);
+  font-size: var(--main-font-size, 18px);
+  line-height: var(--main-line-height, 1.3);
+  background-color: var(--bg-color, #010028);
+  background-image: var(--bg-image, none);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Декоративные уголки для шапки и подвала */
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: var(--corner-size, 25px);
+  block-size: var(--corner-size, 25px);
+  border: 1px solid var(--accent-color, #ff0070);
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--padding-inline, 10px);
+  inset-inline-end: var(--padding-inline, 10px);
+  border-inline-start: none;
+  border-block-end: none;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--padding-inline, 10px);
+  inset-inline-start: var(--padding-inline, 10px);
+  border-inline-end: none;
+  border-block-start: none;
+}
+
+/* Общие декоративные приёмы */
+
+.focus-title {
+  color: var(--title-color, #dd00ff);
+  font-weight: bold;
+  font-size: var(--title-font-size, 116px);
+  line-height: 0.82;
+}
+
+.title-decor {
+  color: var(--decor-text-color, #010028);
+  background-color: var(--accent-color, #ff0070);
+}
+
+.link {
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color, #ff0070);
+}
+
+.link:hover {
+  border-block-end-color: currentColor;
+}
+
+.link:focus {
+  outline: none;
+}
+
+.link:focus-visible {
+  border-color: currentColor;
+}
+
+/* Шапка */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: space-evenly;
+  block-size: 100vh;
+  min-block-size: var(--zone-min-height, 668px);
+  padding: var(--padding-inline, 10px);
+}
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  justify-items: end;
+  gap: 11px;
+}
+
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  padding: 0 13px;
+  color: var(--menu-color, #ff0070);
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__rec {
+  display: var(--rec-display, block);
+  position: absolute;
+  inset-block-start: calc(var(--padding-inline, 10px) + 12px);
+  inset-inline-end: calc(var(--padding-inline, 10px) + var(--corner-size, 25px) + 10px);
+  color: var(--accent-color, #ff0070);
+  line-height: 1;
+}
+
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-color, #ff0070);
+  box-shadow: 0 0 6px var(--accent-color, #ff0070);
+}
+
+.header__title {
+  text-shadow: var(--title-shadow-offset, 4px) var(--title-shadow-offset, 4px) 0
+    var(--accent-color, #ff0070);
+}
+
+.header__subtitle {
+  justify-self: end;
+  inline-size: 100%;
+  font-weight: bold;
+}
+
+.header__subtitle-line {
+  display: block;
+}
+
+/* Основной контент */
+
+.content {
+  background-color: var(--bg-color, #010028);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px var(--grid-gap, 10px);
+  padding: var(--section-padding-top, 50px) var(--padding-inline, 10px) 20px;
+}
+
+.section__title {
+  color: var(--accent-color, #ff0070);
+  font-size: inherit;
+}
+
+.section__content {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.section__subtitle {
+  font-size: inherit;
+}
+
+.card__title {
+  margin-block-end: 10px;
+  font-size: inherit;
+}
+
+.card__title_weight_regular {
+  font-weight: normal;
+}
+
+.card__text + .card__text {
+  margin-block-start: 1em;
+}
+
+/* Галерея */
+
+.gallery {
+  row-gap: var(--grid-gap, 10px);
+}
+
+.gallery__title {
+  grid-column: 1 / -1;
+  font-size: inherit;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Подвал */
+
+.footer {
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: var(--zone-min-height, 668px);
+  padding: var(--padding-inline, 10px);
+  background-color: var(--bg-color, #010028);
+}
+
+.footer__title {
+  text-shadow: var(--footer-title-shadow-offset, 2px)
+    var(--footer-title-shadow-offset, 2px) 0 var(--accent-color, #ff0070);
+}
+
+/* Планшет */
+
+@media (width >= 768px) {
+  .header__subtitle {
+    inline-size: 364px;
+  }
+
+  .section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section__title {
+    grid-column: 1;
+  }
+
+  .section__content {
+    grid-column: 2;
+  }
+
+  .section_type_columns .section__content {
+    grid-column: 1 / -1;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery__image {
+    block-size: 100%;
+  }
+
+  .gallery__image_type_sunset {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .gallery__image_type_ice-cream {
+    grid-column: 3;
+    grid-row: 2 / 4;
+  }
+
+  .gallery__image_type_tape {
+    grid-column: 1;
+    grid-row: 3 / 5;
+  }
+
+  .gallery__image_type_books {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .gallery__image_type_street {
+    grid-column: 2 / 4;
+    grid-row: 4;
+  }
+}
+
+/* Десктоп */
+
+@media (width >= 1024px) {
+  .header {
+    grid-template-rows: auto 1fr auto auto;
+    align-content: normal;
+    padding-block-end: 116px;
+  }
+
+  .header__theme-menu {
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+    gap: 20px;
+  }
+
+  .header__title {
+    grid-row: 3;
+  }
+
+  .header__subtitle {
+    grid-row: 4;
+    inline-size: 490px;
+    margin-block-start: 110px;
+  }
+
+  .section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section__content {
+    grid-column: 2 / -1;
+  }
+
+  .section_type_columns .section__content {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

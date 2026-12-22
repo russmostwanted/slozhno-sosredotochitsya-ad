@@ -9,8 +9,25 @@
     Так стили написанные ниже будут иметь больший вес,
     чем стили в медиазапросе предпочтений пользователя
   */
+  --bg-color: #fff1f8;
+  --bg-image: url(../images/cover-image-light.png);
+  --text-color: #1c1c1c;
+  --accent-color: #ff8dcb;
+  --title-color: #ffc1e6;
+  --decor-text-color: #1c1c1c;
+  --menu-color: #1c1c1c;
+  --rec-display: none;
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #fff1f8;
+    --bg-image: url(../images/cover-image-light.png);
+    --text-color: #1c1c1c;
+    --accent-color: #ff8dcb;
+    --title-color: #ffc1e6;
+    --decor-text-color: #1c1c1c;
+    --menu-color: #1c1c1c;
+    --rec-display: none;
+  }
 }
